@@ -1,0 +1,218 @@
+/* ==========================================================================
+   Armazém TC - Global SCSS Design System & Theme Settings
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap');
+
+:root {
+  /* Main Palette */
+  --color-primary-dark: #031B36;    /* Deep Navy */
+  --color-primary-navy: #062A50;    /* Secondary Navy */
+  --color-accent-gold: #FFC400;     /* Commercial Gold */
+  --color-accent-yellow: #FFD329;   /* Highlight Yellow */
+  --color-accent-hover: #e0ac00;
+
+  /* Neutrals */
+  --color-white: #FFFFFF;
+  --color-bg-light: #F8FAFC;
+  --color-bg-card: #FFFFFF;
+  --color-border: #E2E8F0;
+  --color-border-light: #F1F5F9;
+
+  /* Typography Colors */
+  --color-text-dark: #0F172A;
+  --color-text-muted: #475569;
+  --color-text-light: #94A3B8;
+
+  /* Badges & Status */
+  --color-badge-green: #10B981;
+  --color-badge-blue: #0EA5E9;
+
+  /* Fonts */
+  --font-main: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Manrope', 'Inter', sans-serif;
+
+  /* Standardized Radii (10px to 14px) */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --radius-full: 9999px;
+
+  /* Soft Shadows */
+  --shadow-sm: 0 2px 8px rgba(3, 27, 54, 0.04);
+  --shadow-md: 0 6px 18px rgba(3, 27, 54, 0.07);
+  --shadow-lg: 0 10px 25px rgba(3, 27, 54, 0.12);
+  --shadow-navy: 0 8px 24px rgba(3, 27, 54, 0.22);
+  --shadow-gold: 0 4px 14px rgba(255, 196, 0, 0.35);
+
+  /* Spacing Constraints */
+  --container-max-width: 1200px;
+  --header-height: 68px;
+
+  /* Transitions */
+  --transition-fast: 0.18s ease-in-out;
+  --transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Reset & Box Sizing */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--color-bg-light);
+  color: var(--color-text-dark);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--color-text-dark);
+  line-height: 1.25;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Accessible Focus Outlines */
+:focus-visible {
+  outline: 2px solid var(--color-accent-gold);
+  outline-offset: 3px;
+}
+
+/* Utility Containers */
+.container {
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+/* Standardized Buttons */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, var(--color-accent-gold) 0%, var(--color-accent-yellow) 100%);
+  color: var(--color-primary-dark);
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 0.8rem 1.5rem;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-gold);
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+  text-align: center;
+  user-select: none;
+  min-height: 46px;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 196, 0, 0.45);
+    background: linear-gradient(135deg, #ffca1a 0%, #ffe066 100%);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--color-primary-dark);
+  color: var(--color-white);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.8rem 1.5rem;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-navy);
+  transition: transform var(--transition-normal), background-color var(--transition-normal);
+  min-height: 46px;
+
+  &:hover {
+    background-color: var(--color-primary-navy);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(3, 27, 54, 0.3);
+  }
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: transparent;
+  color: var(--color-primary-dark);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.75rem 1.25rem;
+  border: 1.5px solid var(--color-primary-dark);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-normal);
+  min-height: 44px;
+
+  &:hover {
+    background-color: var(--color-primary-dark);
+    color: var(--color-white);
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #E2E8F0;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary-navy);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary-dark);
+}
